@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Istighfar Jar</title>
+<meta name="description" content="A gentle daily Istighfar companion. No login, no ads.">
+<meta name="theme-color" content="#04110d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Istighfar">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <button class="icon" id="historyBtn" aria-label="History">☰</button>
+    <h1 lang="ar" dir="rtl">أَسْتَغْفِرُ الله</h1>
+    <button class="icon" id="settingsBtn" aria-label="Settings">⚙</button>
+  </header>
+
+  <p class="count"><b id="count">0</b> <span>of <span id="target">1,000</span></span></p>
+
+  <div class="stage">
+    <svg id="jar" viewBox="0 0 240 300" role="img" aria-label="Glass jar">
+      <defs>
+        <clipPath id="inside"><path d="M76 44 H164 V62 C164 76 208 82 208 122 V258 C208 278 194 286 176 286 H64 C46 286 32 278 32 258 V122 C32 82 76 76 76 62 Z"/></clipPath>
+        <linearGradient id="red" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#6d0712"/><stop offset=".3" stop-color="#d21f32"/>
+          <stop offset=".7" stop-color="#a80f22"/><stop offset="1" stop-color="#55040d"/>
+        </linearGradient>
+        <radialGradient id="light"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".8"/><stop offset="1" stop-color="#d9b45a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="120" cy="290" rx="96" ry="8" fill="#000" opacity=".45"/>
+      <g clip-path="url(#inside)">
+        <rect width="240" height="300" fill="#bfe8dc" opacity=".05"/>
+        <circle id="glow" cx="120" cy="200" r="110" fill="url(#light)" opacity="0"/>
+        <path id="waveBack" fill="#e0445a" opacity=".55"/>
+        <path id="waveFront" fill="url(#red)" opacity=".93"/>
+        <g id="bubbles" fill="#ffc9cf" opacity=".5">
+          <circle r="2.5"/><circle r="1.6"/><circle r="3"/><circle r="2"/><circle r="1.4"/>
+        </g>
+      </g>
+      <g fill="none" stroke-linecap="round">
+        <path stroke="#cdeee4" stroke-opacity=".6" stroke-width="2.5" d="M76 44 V62 C76 76 32 82 32 122 V258 C32 278 46 286 64 286 H176 C194 286 208 278 208 258 V122 C208 82 164 76 164 62 V44"/>
+        <path stroke="#fff" stroke-opacity=".28" stroke-width="8" d="M47 128 V240"/>
+        <path stroke="#fff" stroke-opacity=".16" stroke-width="3" d="M193 135 V185"/>
+      </g>
+      <rect x="68" y="26" width="104" height="20" rx="7" fill="#c9a44c"/>
+      <rect x="68" y="31" width="104" height="3" fill="#f4dd97"/>
+    </svg>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <p class="left" id="left"></p>
+
+  <button id="voiceBtn" class="voice" aria-pressed="false">
+    <span class="dot"></span><span id="voiceLabel">Start voice counting</span>
+  </button>
+  <p id="voiceStatus" class="status" role="status">Say “Astaghfirullah”, with a short pause between each.</p>
+  <p id="heard" class="heard" dir="auto"></p>
+
+  <button id="tapBtn" class="tap">
+    <span lang="ar" dir="rtl">أَسْتَغْفِرُ الله</span>
+    <small>Tap to count</small>
+  </button>
+
+  <button id="undoBtn" class="link">↶ Undo one</button>
+
+  <p class="note">🚗 Never look at or touch your phone while driving.<br>
+  The jar is a symbol to encourage you. It does not measure sins or promise forgiveness. That is with Allah alone.</p>
+</main>
+
+<dialog id="settings">
+  <h2>Settings</h2>
+  <h3>Daily target</h3>
+  <div class="row" id="presets">
+    <button data-t="500">500</button><button data-t="1000">1,000</button><button data-t="1500">1,500</button>
+  </div>
+  <form id="customForm" class="row">
+    <input id="custom" type="number" inputmode="numeric" min="1" max="100000" placeholder="Custom number" aria-label="Custom target">
+    <button>Set</button>
+  </form>
+  <h3>Voice language</h3>
+  <select id="lang" aria-label="Voice language">
+    <option value="ar-SA">Arabic (Saudi Arabia), recommended</option>
+    <option value="ar-AE">Arabic (UAE)</option>
+    <option value="ar-EG">Arabic (Egypt)</option>
+    <option value="en-US">English letters (if Arabic fails)</option>
+  </select>
+  <label class="check"><input type="checkbox" id="vibrate"> Vibrate on count (Android)</label>
+  <div class="row"><button id="shareBtn">Share app</button><button id="installBtn">Install app</button></div>
+  <p id="info" class="small"></p>
+  <p class="small">Voice uses your browser’s speech service, which may send audio to Apple, Google or another provider and may need internet. This app does not record or store audio. Listening stops when you leave the app or lock the phone. Tap counting works offline.</p>
+  <button class="close">Done</button>
+</dialog>
+
+<dialog id="history">
+  <h2>History</h2>
+  <p class="small">Saved on this device only.</p>
+  <ul id="days"></ul>
+  <button class="close">Done</button>
+</dialog>
+
+<dialog id="safety">
+  <h2>Before you start</h2>
+  <p><b>Do not use this while driving.</b> Do not look at or touch your phone at the wheel. You can make Istighfar without any app.</p>
+  <p class="small">Your browser will ask for the microphone. Audio may be processed by your browser’s speech provider. Keep this screen open while counting.</p>
+  <button id="agree">I am not driving. Start</button>
+  <button class="close">Cancel</button>
+</dialog>
+
+<dialog id="done">
+  <p class="star">✦</p>
+  <h2 lang="ar" dir="rtl">الحمد لله</h2>
+  <p id="doneText"></p>
+  <p>May Allah accept our repentance and forgive us. Ameen.</p>
+  <button class="close">Ameen</button>
+</dialog>
+
+<script src="matcher.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
